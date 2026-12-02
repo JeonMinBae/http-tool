@@ -18,9 +18,9 @@
 
 **컬렉션 메뉴:** New Request, New WebSocket, New Folder, Collection Settings, Run Collection, Export…, Open in File Manager, Copy Path, Close Collection
 
-**폴더 메뉴:** New Request, New WebSocket, New Folder, Folder Settings, Run Folder, Rename, Duplicate, Export…, Open in File Manager, Delete
+**폴더 메뉴:** New Request, New WebSocket, New Folder, Folder Settings, Run Folder, Open in File Manager, Rename, Duplicate, Export…, Copy Path, Delete
 
-**요청 메뉴:** Rename, Duplicate, Export…, Delete
+**요청 메뉴:** Rename, Duplicate, Export…, Copy Path, Delete
 
 - 항목을 만들면 상위 폴더가 자동으로 펼쳐지고, 요청은 바로 탭으로 열린다.
 - **드래그앤드롭:** 폴더 위에 놓으면 그 안으로 이동하고, 항목 사이에 놓으면 순서가 바뀐다. 다른 폴더로 옮기면 파일이 실제로 이동한다.
@@ -31,8 +31,9 @@
 - Open in File Manager는 컬렉션·폴더를 OS 파일 관리자로 연다. 열린 컬렉션 안의 폴더만 열 수 있다.
 - 삭제는 확인 후 파일·폴더를 지운다. 열린 탭은 닫히지만, 저장하지 않은 변경이 있는 요청 탭은 "저장되지 않은 요청"으로 남아 내용을 잃지 않는다.
 - 드래그앤드롭은 같은 컬렉션 안에서만 된다. 컬렉션 이름 위에 놓으면 루트로 옮긴다.
+- 컬렉션·폴더 행에 마우스를 올리면 `…` 옆에 톱니바퀴 버튼이 보이고, 누르면 Collection Settings·Folder Settings를 바로 연다.
 - 빈 컬렉션에는 `+ Add a request` 링크가 보인다.
-- Copy Path는 복사한 뒤 토스트로 알린다. 복사에 실패해도 토스트로 알린다.
+- Copy Path는 컬렉션·폴더·요청 파일의 절대 경로를 클립보드에 복사한 뒤 토스트로 알린다. 복사에 실패해도 토스트로 알린다.
 - 만들기·이름 변경·복제·삭제·이동·저장이 실패하면 오류 내용을 토스트로 알린다(5초).
 - 읽을 수 없는 파일이 있으면 컬렉션 이름 옆에 `⚠ 개수`가 표시되고, 마우스를 올리면 파일과 오류 내용이 보인다.
 

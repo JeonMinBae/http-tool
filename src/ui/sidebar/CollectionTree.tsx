@@ -34,6 +34,17 @@ function useActivePath() {
   return useTabs((s) => s.tabs.find((t) => t.id === s.activeId)?.path ?? null);
 }
 
+function copyPathEntry(path: string): MenuEntry {
+  return {
+    label: "Copy Path",
+    onSelect: () =>
+      void navigator.clipboard.writeText(path).then(
+        () => toast.success("Path copied", path),
+        (e) => toast.error("Could not copy path", e),
+      ),
+  };
+}
+
 function nodeMenu(col: LoadedCollection, node: TreeNode): MenuEntry[] {
   const root = col.root;
   const items: MenuEntry[] = [];
@@ -52,6 +63,7 @@ function nodeMenu(col: LoadedCollection, node: TreeNode): MenuEntry[] {
     { label: "Rename", shortcut: "F2", onSelect: () => renameNode(root, node) },
     { label: "Duplicate", shortcut: isMac ? "⌘D" : "Ctrl+D", onSelect: () => duplicateNode(root, node) },
     { label: "Export…", onSelect: () => openExportDialog(col, node) },
+    copyPathEntry(node.path),
     "separator",
     { label: "Delete", danger: true, onSelect: () => deleteNode(root, node) },
   );
@@ -175,6 +187,19 @@ function Row({ col, node, depth }: { col: LoadedCollection; node: TreeNode; dept
           <span className={`mono w-9 shrink-0 text-right text-[10px] font-bold ${methodColor(node.doc.method)}`}>{methodLabel(node.doc.method)}</span>
         )}
         <span className="min-w-0 flex-1 truncate">{node.doc.name}</span>
+        {node.type === "folder" && (
+          <button
+            type="button"
+            className="invisible rounded p-0.5 text-muted hover:bg-selected group-hover:visible"
+            onClick={(e) => {
+              e.stopPropagation(); // 행 클릭(펼침 토글)으로 번지지 않게
+              openNode(col.root, node);
+            }}
+            title="Folder Settings"
+          >
+            <Icon name="settings" />
+          </button>
+        )}
         <button
           type="button"
           className="invisible rounded p-0.5 text-muted hover:bg-selected group-hover:visible"
@@ -212,14 +237,7 @@ export function CollectionTree({ col }: { col: LoadedCollection }) {
     { label: "Export…", onSelect: () => openExportDialog(col) },
     "separator",
     { label: "Open in File Manager", onSelect: () => void openInFileManager(col.root) },
-    {
-      label: "Copy Path",
-      onSelect: () =>
-        void navigator.clipboard.writeText(col.root).then(
-          () => toast.success("Path copied", col.root),
-          (e) => toast.error("Could not copy path", e),
-        ),
-    },
+    copyPathEntry(col.root),
     { label: "Close Collection", onSelect: () => closeCollection(col.root) },
   ];
 
@@ -256,6 +274,17 @@ export function CollectionTree({ col }: { col: LoadedCollection }) {
             ⚠ {col.errors.length}
           </span>
         )}
+        <button
+          type="button"
+          className="invisible rounded p-0.5 text-muted hover:bg-selected group-hover:visible"
+          onClick={(e) => {
+            e.stopPropagation();
+            openCollectionSettings(col.root);
+          }}
+          title="Collection Settings"
+        >
+          <Icon name="settings" />
+        </button>
         <button type="button" className="invisible rounded p-0.5 text-muted hover:bg-selected group-hover:visible" onClick={(e) => showMenu(e, menu)}>
           <Icon name="more" />
         </button>
